@@ -1,0 +1,12 @@
+{% extends 'layout.html' %}
+{% block content %}
+<div class="text-center mt-5">
+  <h1 class="display-3 text-primary fw-bold">Welcome to StickyNotes</h1>
+  <p class="lead text-secondary mt-3">Organize your thoughts, pin important notes, and stay productive.</p>
+  <div class="mt-4">
+    <a href="{{ url_for('register') }}" class="btn btn-success btn-lg me-2">Get Started</a>
+    <a href="{{ url_for('login') }}" class="btn btn-primary btn-lg">Login</a>
+  </div>
+  <img src="https://cdn-icons-png.flaticon.com/512/2910/2910764.png" alt="Sticky Notes" class="img-fluid mt-5" style="max-width: 400px;">
+</div>
+{% endblock %}

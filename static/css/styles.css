@@ -1,0 +1,71 @@
+body {
+  font-family: 'Arial', sans-serif;
+}
+
+.card {
+  border-radius: 12px;
+}
+
+.card-footer button {
+  min-width: 35px;
+}
+
+input:focus, textarea:focus {
+  box-shadow: 0 0 0 0.2rem rgba(13,110,253,.25);
+  border-color: #0d6efd;
+}
+
+.note-card {
+    transition: transform 0.1s ease-in-out, box-shadow 0.1s ease-in-out;
+    cursor: grab;
+}
+
+.note-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+}
+
+.note-actions button {
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    font-size: 16px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.card form input {
+    min-height: 45px;
+}
+
+.note-card {
+    transition: transform 0.1s ease-in-out, box-shadow 0.1s ease-in-out;
+    cursor: grab;
+}
+
+.note-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+}
+
+.note-actions button {
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    font-size: 16px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#add-note-form input[readonly] {
+    background-color: #fef3c7;
+    cursor: text;
+}
+
+#add-note-form textarea {
+    resize: none;
+}

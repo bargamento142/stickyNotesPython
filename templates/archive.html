@@ -1,0 +1,39 @@
+{% extends 'layout.html' %}
+{% block content %}
+<h2 class="fw-bold mb-4">Archived Notes</h2>
+
+<form class="d-flex mb-4" method="get">
+  <input class="form-control me-2" type="search" placeholder="Search archived notes..." name="q" value="{{ search_query }}">
+  <button class="btn btn-outline-primary" type="submit">Search</button>
+</form>
+
+<div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-3">
+  {% for note in notes %}
+  <div class="col">
+    <div class="card note-card shadow-sm" style="background-color: {{ note.color }}; border-radius: 12px;">
+      <div class="card-body position-relative">
+        <div class="note-actions position-absolute top-0 end-0 p-2 d-flex gap-1">
+          <form method="post" action="{{ url_for('toggle_pin', id=note.id) }}">
+            <button class="btn btn-sm btn-light" title="Pin">{{ '📌' if note.pinned else '📍' }}</button>
+          </form>
+          <form method="post" action="{{ url_for('toggle_archive', id=note.id) }}">
+            <button class="btn btn-sm btn-light" title="Unarchive">📦</button>
+          </form>
+          <form method="post" action="{{ url_for('move_trash', id=note.id) }}">
+            <button class="btn btn-sm btn-light text-danger" title="Trash">🗑️</button>
+          </form>
+        </div>
+
+        <h5 class="card-title fw-bold">{{ note.title }}</h5>
+        <p class="card-text">{{ note.body }}</p>
+      </div>
+      <div class="card-footer text-muted small d-flex justify-content-between">
+        {{ note.updated_at.strftime('%b %d, %Y') }}
+      </div>
+    </div>
+  </div>
+  {% else %}
+    <p>No archived notes found.</p>
+  {% endfor %}
+</div>
+{% endblock %}
